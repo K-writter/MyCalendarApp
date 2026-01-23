@@ -1,43 +1,39 @@
 package com.yourname.mycalendarapp.utils
 
-import com.yourname.mycalendarapp.data.models.Event
-import java.util.Calendar
+import com.yourname.mycalendarapp.data.model.Event
 
 object EventManager {
+
+    // 使用空列表，而不是示例数据
     private val events = mutableListOf<Event>()
 
-    init {
-        // 添加示例事件
-        events.addAll(Event.createSampleEvents())
+    // 获取所有事件
+    fun getEvents(): List<Event> {
+        return events
     }
 
-    fun getAllEvents(): List<Event> {
-        return events.sortedBy { it.startTime }
-    }
-
-    fun getEventsForDay(year: Int, month: Int, day: Int): List<Event> {
-        val calendar = Calendar.getInstance()
-        return events.filter { event ->
-            calendar.timeInMillis = event.startTime
-            calendar.get(Calendar.YEAR) == year &&
-                    calendar.get(Calendar.MONTH) + 1 == month &&
-                    calendar.get(Calendar.DAY_OF_MONTH) == day
-        }
-    }
-
+    // 添加新事件
     fun addEvent(event: Event) {
         events.add(event)
-        // 这里可以添加提醒设置
     }
 
-    fun updateEvent(event: Event) {
-        val index = events.indexOfFirst { it.id == event.id }
-        if (index != -1) {
-            events[index] = event
+    // 根据ID删除事件
+    fun removeEvent(id: Long): Boolean {
+        val event = events.find { it.id == id }
+        return event?.let {
+            events.remove(it)
+            true
+        } ?: false
+    }
+
+    // 更新事件
+    fun updateEvent(updatedEvent: Event): Boolean {
+        val index = events.indexOfFirst { it.id == updatedEvent.id }
+        return if (index != -1) {
+            events[index] = updatedEvent
+            true
+        } else {
+            false
         }
-    }
-
-    fun deleteEvent(eventId: Long) {
-        events.removeIf { it.id == eventId }
     }
 }

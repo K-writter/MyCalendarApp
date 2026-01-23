@@ -1,1 +1,55 @@
+# Android Studio 特定文件
+.gradle
+.idea
+*.iml
+local.properties
+.DS_Store
+
+# 构建文件
 /build
+/captures
+output.json
+
+# 本地配置文件
+*.orig
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+
+# 缓存文件
+.cache/
+
+# 密钥文件
+*.keystore
+*.jks
+
+# Android 特定
+/android
+/ios
+
+# 编译文件
+*.apk
+*.aar
+*.ap_
+
+# Java 类文件
+*.class
+
+# 生成的文件
+gen/
+out/
+
+# 打包文件
+*.jar
+*.war
+*.ear
+
+# 虚拟机和崩溃日志
+hs_err_pid*
+
+# 系统文件
+Thumbs.db
